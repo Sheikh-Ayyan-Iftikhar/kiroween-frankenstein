@@ -1,0 +1,58 @@
+[build]
+  builder = "nixpacks"
+
+[deploy]
+  startCommand = "next start"
+  healthcheckPath = "/"
+  healthcheckTimeout = 300
+  restartPolicyType = "on_failure"
+  restartPolicyMaxRetries = 10
+
+[[services]]
+  name = "meeting-backend"
+  source = "./meeting-backend"
+  [services.build]
+    builder = "nixpacks"
+    buildCommand = "pip install -r requirements.txt"
+  [services.deploy]
+    startCommand = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthcheckPath = "/health"
+    healthcheckTimeout = 300
+    restartPolicyType = "on_failure"
+    restartPolicyMaxRetries = 10
+
+[[variables]]
+  name = "CORS_ORIGINS"
+  value = "*"
+  [variables.services]
+    meeting-backend = true
+
+[[variables]]
+  name = "DATABASE_URL"
+  value = "sqlite:///./meetings.db"
+  [variables.services]
+    meeting-backend = true
+
+[[variables]]
+  name = "STORAGE_DIR"
+  value = "/app/storage"
+  [variables.services]
+    meeting-backend = true
+
+[[variables]]
+  name = "TRANSCRIBE_PROVIDER"
+  value = "mock"
+  [variables.services]
+    meeting-backend = true
+
+[[variables]]
+  name = "SUMMARY_PROVIDER"
+  value = "mock"
+  [variables.services]
+    meeting-backend = true
+
+[[variables]]
+  name = "PORT"
+  value = "8000"
+  [variables.services]
+    meeting-backend = true
