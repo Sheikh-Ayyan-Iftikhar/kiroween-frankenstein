@@ -1,0 +1,9 @@
+{
+  "waivers": [
+    {
+      "check": "no-violet",
+      "reason": "brand palette in product brief",
+      "value": "#A78BFA"
+    }
+  ]
+}

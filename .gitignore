@@ -1,0 +1,19 @@
+node_modules
+.next
+out
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+# NOTE: never ignore .kiro/ (hackathon requirement)
+
+.vercel
+.env 
+__pycache__/ 
+*.pyc 
+*.db 
+storage/ 
+.env 
+__pycache__/ 
+*.pyc 
+*.db 
+storage/ 
